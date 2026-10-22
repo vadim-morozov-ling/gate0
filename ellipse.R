@@ -36,3 +36,48 @@ ggplot(
   facet_wrap(~grade)
 
 ggsave(filename = "MTLD-faceting.png", width = 8, height = 5)
+
+# ch3 drills --------------------------------------------------------------
+
+#exercise 1
+
+#high band
+ellipse |> 
+  filter(Vocabulary >= 4)
+
+#low band
+ellipse |> 
+  filter(Vocabulary <= 2.5)
+
+# exersise 2
+
+ellipse |> 
+  filter(prompt == "Distance learning")
+
+ellipse |>
+  filter(prompt == "Distance learning", Vocabulary >= 4)
+
+# exercise 3
+
+ellipse |> 
+  distinct(prompt)
+
+# exercise 4
+
+ellipse |> 
+  arrange(desc(MTLD)) |> 
+  relocate(MLTD)
+
+# exercise 5
+
+ellipse |> 
+  mutate(
+    words_per_sentence = num_words / num_sent,
+    .before = 1
+  ) |> 
+  arrange(desc(words_per_sentence))
+
+# exercise 6
+
+ellipse |> 
+  select(id = text_id_kaggle, prompt, MTLD, Cohesion:Conventions)
