@@ -81,3 +81,16 @@ ellipse |>
 
 ellipse |> 
   select(id = text_id_kaggle, prompt, MTLD, Cohesion:Conventions)
+
+# More practice
+
+ellipse <- ellipse |> 
+  mutate(band = case_when(
+    Vocabulary <= 2.5 ~ "Low",
+    Vocabulary >= 4 ~ "High",
+    .default = "Mid"
+  )) |>
+  count(band)
+
+
+
