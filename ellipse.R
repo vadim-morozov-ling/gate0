@@ -72,7 +72,7 @@ ellipse |>
 
 ellipse |> 
   mutate(
-    words_per_sentence = num_words / num_sent,
+    words_per_sentence = num_words3 / num_sent, #num_words3 = whitespace count; num_words is inflated by padding in some essays
     .before = 1
   ) |> 
   arrange(desc(words_per_sentence))
@@ -91,6 +91,44 @@ ellipse <- ellipse |>
     .default = "Mid"
   )) |>
   count(band)
+
+# checkpoint-1 ------------------------------------------------------------
+
+library(tidyverse)
+library(ggthemes)
+ellipse <- read_csv("https://raw.githubusercontent.com/scrosseye/ELLIPSE-Corpus/main/ELLIPSE_Final_github_train.csv")
+glimpse(ellipse)
+ellipse |> 
+  filter(prompt == "Individuality")
+
+ggplot(
+  ellipse,
+  aes(x = Vocabulary, y = MTLD)
+) + 
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(title = "MTLD against Vocabulary score", caption = "There is a positive correlation between vocabulary score and MTLD", x = "Vocabulary score", y = "MTLD")
+
+band_table <- ellipse |>
+  mutate(
+    band = case_when(
+      Vocabulary <= 2.5 ~ "Low",
+      Vocabulary >= 4 ~ "High",
+      .default = "Mid"
+    ),
+    words_per_sentence = num_words3 / num_sent
+  ) |>
+  group_by(band) |>
+  summarise(
+    mean_MTLD = mean(MTLD),
+    mean_wps = mean(words_per_sentence),
+    median_wps = median(words_per_sentence),
+    n = n()
+  )
+
+
+
+
 
 
 
