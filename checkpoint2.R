@@ -1,11 +1,10 @@
 library(tidyverse)
+library(broom)
 
 ellipse <- read_csv("https://raw.githubusercontent.com/scrosseye/ELLIPSE-Corpus/main/ELLIPSE_Final_github_train.csv")
 
 ellipsemdl <- lm(Vocabulary ~ MTLD + num_words3, data = ellipse)
 
-library(broom)
-tidy(ellipsemdl)
 summary(ellipsemdl)
 confint(ellipsemdl)
 
@@ -17,6 +16,8 @@ confint(ellipsemdl)
 #... be to center the predictors by runnig scale(scale = FALSE).
 #With centered predictors, the intercept becomes the predicted...
 #... score for the average MTLD and num_words3.
+
+
 
 
 #The MTLD slope of ~ 0.02 means that with each point...
