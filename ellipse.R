@@ -66,7 +66,7 @@ ellipse |>
 
 ellipse |> 
   arrange(desc(MTLD)) |> 
-  relocate(MLTD)
+  relocate(MTLD)
 
 # exercise 5
 
